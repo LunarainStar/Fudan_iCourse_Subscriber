@@ -91,6 +91,23 @@ MODEL_PROVIDERS: list[dict] = [
             "gemini-2.5-flash",
             "gemini-3-flash-preview",
         ],
+    },
+    # ── 阿里云百炼（DashScope 兼容模式，第五顺位）────────────────────────
+    # 2026-12-14 加：原有四个 provider 同时失效（modelscope 余额不足 +
+    # V4.1-Flash 模型名已无 provider 支持、deepseek 官方 402 Insufficient
+    # Balance、workbuddy 502、gemini 未配），导致讲义 PPT/OCR 都入库了却
+    # 生成不出摘要、WPS 云盘一直没有新的 .otl。
+    # 兼容模式 base_url 走 compatible-mode；qwen-flash 实测 5 万字讲义
+    # 约 5 秒出摘要，成本远低于推理模型，适合每天十几讲的批量场景。
+    {
+        "name": "bailian",
+        "api_key_env": "BAILIAN_API_KEY",
+        "base_url_env": "BAILIAN_BASE_URL",
+        "default_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "models": [
+            "qwen-flash",
+            "qwen-plus",
+        ],
     }
 ]
 
