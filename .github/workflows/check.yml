@@ -1,10 +1,11 @@
 name: iCourse Check
 
 on:
-  schedule:
-    # Every day at 19:36 BTC (UTC + 8)
-    # 设计这个奇怪的时间是为了避免整点时的github队列峰值，避免排队过久。
-    - cron: "36 11 * * *"
+  # [暂停] 2026-12-29 学期结束，暂停每日自动运行；下学期恢复时取消注释下面 4 行。
+  # schedule:
+  #   # Every day at 19:36 BTC (UTC + 8)
+  #   # 设计这个奇怪的时间是为了避免整点时的github队列峰值，避免排队过久。
+  #   - cron: "36 11 * * *"
   workflow_dispatch:
 
 permissions:
